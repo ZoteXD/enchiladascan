@@ -1,0 +1,292 @@
+# --- Identidad del sitio ---
+title: "EnchiladaWEB"
+description: "Pagina de EnchiladaNoSekai"
+url: "https://enchiladaScan.github.io"
+baseurl: "/enchiladaweb"
+
+# --- Build / Markdown ---
+markdown: kramdown
+kramdown:
+  input: GFM
+
+# Páginas bonitas (/ruta/ en vez de .html)
+permalink: pretty
+
+# Tema que está usando Actions
+theme: jekyll-theme-primer
+
+# Plugins soportados por GitHub Pages (opcional)
+plugins:
+  - jekyll-seo-tag
+  - jekyll-feed
+  - jekyll-sitemap
+
+# --- Collections para las carpetas de series ---
+collections:
+#activos
+  futari-wa-sekai-to-kamiawanai:
+    output: true
+    permalink: /futari-wa-sekai-to-kamiawanai/:name/
+
+  novias-cambiantes:
+    output: true
+    permalink: /novias-cambiantes/:name/
+
+  el-107-frente-de-caballeros-contra-bestias-magicas:
+    output: true
+    permalink: /el-107-frente-de-caballeros-contra-bestias-magicas/:name/
+
+
+  animal-signal:
+    output: true
+    permalink: /animal-signal/:name/
+  witchriv:
+    output: true
+    permalink: /witchriv/:name/
+  goldship:
+    output: true
+    permalink: /goldship/:name/
+  "100novias":            # clave entre comillas por empezar con número
+    output: true
+    permalink: /100novias/:name/
+  megami:
+    output: true
+    permalink: /megami-no-cafe/:name/
+  dream-jumbo-girl:
+    output: true
+    permalink: /dream-jumbo-girl/:name/
+  ore-no-ichizu-jama:
+    output: true
+    permalink: /ore-no-ichizu-jama/:name/
+  shiori-experience:
+    output: true
+    permalink: /shiori-experience/:name/
+  hatori-to-furuta:
+    output: true
+    permalink: /hatori-to-furuta/:name/
+  idolatry:
+    output: true
+    permalink: /idolatry/:name/
+  umine:
+    output: true
+    permalink: /umine/:name/
+  eleven:
+    output: true
+    permalink: /eleven/:name/
+  horizon:
+    output: true
+    permalink: /horizon/:name/
+  maid:
+    output: true
+    permalink: /maid/:name/
+  estamos-saliendo:
+    output: true
+    permalink: /estamos-saliendo/:name/
+
+#joints
+  medalist:
+    output: true
+    permalink: /medalist/:name/
+  marchen-crown:
+    output: true
+    permalink: /marchen-crown/:name/
+  heisei-haizanhei:
+    output: true
+    permalink: /heisei-haizanhei/:name/
+    #-> Mangas de Naoto
+  mangaka:
+    output: true
+    permalink: /mangaka/:name/
+  akumade:
+    output: true
+    permalink: /akumade/:name/
+  maou:
+    output: true
+    permalink: /maou/:name/
+  dragemis:
+    output: true
+    permalink: /dragemis/:name/
+  no-se-si-es-amor-pero: # -> triple joint
+    output: true
+    permalink: /no-se-si-es-amor-pero/:name/
+  montana-embrujada:
+    output: true
+    permalink: /montana-embrujada/:name/
+
+#terminados
+  ririsa:
+    output: true
+    permalink: /ririsa/:name/
+  saneka:
+    output: true
+    permalink: /saneka/:name/
+  komi:
+    output: true
+    permalink: /komi/:name/
+  oshi-no-ko:
+    output: true
+    permalink: /oshi-no-ko/:name/
+  nitamono-doushi:
+    output: true
+    permalink: /nitamono-doushi/:name/
+  inori-no-nai:
+    output: true
+    permalink: /inori-no-nai/:name/
+  
+
+# --- Defaults: aplica layout caps automáticamente dentro de cada colección ---
+defaults:
+
+  - scope:
+      type: el-107-frente-de-caballeros-contra-bestias-magicas
+    values:
+      layout: caps
+
+  - scope:
+      type: novias-cambiantes
+    values:
+      layout: caps
+
+  - scope:
+      type: futari-wa-sekai-to-kamiawanai
+    values:
+      layout: caps
+# activos
+  - scope:
+      type: animal-signal
+    values:
+      layout: caps
+  - scope:
+      type: ore-no-ichizu-jama
+    values:
+      layout: caps
+  - scope:
+      type: witchriv
+    values:
+      layout: caps
+  - scope:
+      type: goldship
+    values:
+      layout: caps
+  - scope:
+      type: "100novias"
+    values:
+      layout: caps
+  - scope:
+      type: megami
+    values:
+      layout: caps
+  - scope:
+      type: dream-jumbo-girl
+    values:
+      layout: caps
+  - scope:
+      type: shiori-experience
+    values:
+      layout: caps
+  - scope:
+      type: idolatry
+    values:
+      layout: caps
+  - scope:
+      type: umine
+    values:
+      layout: caps
+  - scope:
+      type: hatori-to-furuta
+    values:
+      layout: caps
+  - scope:
+      type: eleven
+    values:
+      layout: caps
+  - scope:
+      type: horizon
+    values:
+      layout: caps
+  - scope:
+      type: maid
+    values:
+      layout: caps
+  - scope:
+      type: estamos-saliendo
+    values:
+      layout: caps
+  
+# joints
+  - scope:
+      type: medalist
+    values:
+      layout: caps
+  - scope:
+      type: marchen-crown
+    values:
+      layout: caps
+  - scope:
+      type: heisei-haizanhei
+    values:
+      layout: caps
+    #-> Mangas de Naoto
+  - scope:
+      type: mangaka
+    values:
+      layout: caps
+  - scope:
+      type: akumade
+    values:
+      layout: caps
+  - scope:
+      type: maou
+    values:
+      layout: caps
+  - scope:
+      type: dragemis
+    values:
+      layout: caps
+  #el de triple joint
+  - scope:
+      type: montana-embrujada
+    values:
+      layout: caps
+  - scope:
+      type: no-se-si-es-amor-pero
+    values:
+      layout: caps
+  
+# terminados
+  - scope:
+      type: saneka
+    values:
+      layout: caps
+  - scope:
+      type: komi
+    values:
+      layout: caps
+  - scope:
+      type: oshi-no-ko
+    values:
+      layout: caps
+  - scope:
+      type: ririsa
+    values:
+      layout: caps
+  - scope:
+      type: inori-no-nai
+    values:
+      layout: caps
+  - scope:
+      type: nitamono-doushi
+    values:
+      layout: caps
+
+
+# --- Archivos/carpetas a excluir del build (se amplía si hace falta) ---
+exclude:
+  - node_modules
+  - vendor
+  - README.md
+
+
+# --- Incluir explícitamente assets si lo necesita ---
+include:
+  - assets

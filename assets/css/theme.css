@@ -1,0 +1,1117 @@
+html,
+body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+.ui-theme,
+.ui-theme .container {
+    background: transparent;
+}
+
+.ui-theme * {
+    box-sizing: border-box;
+}
+
+/* Utilizado para 404 y debug-collections.md */
+.extra-page {
+    color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    min-height: 60vh;
+}
+
+.ui-theme .container {
+    max-width: 1350px !important;
+    margin-inline: auto;
+    padding: 24px 20px;
+}
+
+/* ========================================= */
+/*  BANNER DE BIENVENIDA */
+/* ========================================= */
+.welcome-banner {
+    width: 100%;
+    margin-bottom: 25px;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid #30363d;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    background-color: #161b22;
+    /* Fondo por si tarda en cargar */
+}
+
+.welcome-banner img {
+    width: 100%;
+    display: block;
+    object-fit: cover;
+}
+
+/* --- ESTILO PARA PC --- */
+@media (min-width: 769px) {
+    .welcome-banner img {
+        height: 300px;
+        /* Altura fija para el banner panorámico */
+    }
+}
+
+/* --- ESTILO PARA CELULAR --- */
+@media (max-width: 768px) {
+    .welcome-banner img {
+        height: auto;
+        /* Dejamos que la imagen vertical dicte su altura */
+        max-height: 450px;
+        /* Evitamos que sea excesivamente larga */
+    }
+}
+
+/* ========================================= */
+/*  VARIABLES DE COLOR (Tema Base: Noche)  */
+/* ========================================= */
+
+/* Variables estáticas (NO cambian entre modos) */
+:root {
+    /* Header Fijo (colores oscuros y Rosa para resaltar logo Enchilada) */
+    --header-bg: #0e1116;
+    --header-fg: #f1f3f9;
+    --header-muted: #aeb2c1;
+
+    /* El motor X Marquee usa estas variables */
+    --tweet-w: 290px;
+    --gap: 24px;
+}
+
+/* Variables Dinámicas (Tema Base: Noche) */
+.ui-theme,
+body {
+    /* Fondo principal y elementos base */
+    --main-bg: #0b0f14;
+    --main-surface: #0f172a;
+    --main-card: #0e111b;
+    /* Fondo oscuro para el tweet wrap */
+
+    /* Texto */
+    --main-text: #f1f3f9;
+    --main-muted: #9aa4b2;
+    --main-line: #1f2937;
+
+    /* Botones y Highlights (General) */
+    --main-brand: #7c3aed;
+    --main-chip: #3c0d23;
+
+    /* === COLORES DE SOMBRA (GLOW) PEDIDOS === */
+    --color-rosa: #f078af;
+    /* Rosa Base */
+    --color-celeste: #00b9f0;
+    /* Celeste Hover */
+
+    /* === MATEMÁTICA DEL GLOW (Opacidad del ejemplo) === */
+    /* Glow Rosa Base (20% de opacidad) */
+    --card-glow-base: 0 6px 18px rgba(240, 120, 175, 0.20);
+    /* Glow Celeste Hover (45% de opacidad fuerte) */
+    --card-glow-hover: 0 10px 24px rgba(0, 185, 240, 0.45);
+
+    /* Borde de tarjeta base oscuro */
+    --card-border: 1px solid rgba(255, 255, 255, .06);
+    --ease: all 0.25s ease;
+
+    background: var(--main-bg);
+    color: var(--main-text);
+    font: 16px/1.5 system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, "Helvetica Neue", Arial, sans-serif;
+}
+
+/* ========================================= */
+/*  MODO DÍA (Puro White Background)      */
+/* ========================================= */
+body.light-mode,
+body.light-mode .ui-theme {
+    --main-bg: #ffffff;
+    /* !!! Fondo Puro Blanco !!! */
+    --main-surface: #f9fafb;
+    --main-card: #f9fafb;
+    /* Fondo ligero para tweet wrap */
+
+    --main-text: #111827;
+    /* Texto casi negro */
+    --main-muted: #6b7280;
+    --main-line: #d1d5db;
+    /* Líneas claras */
+
+    --main-chip: #fce7f3;
+    /* Rosa ultra-claro */
+
+    /* Adaptación del Glow para Modo Día (Respetando colores Rosa/Celeste) */
+    --card-glow-base: 0 4px 12px rgba(240, 120, 175, 0.12);
+    --card-glow-hover: 0 8px 20px rgba(0, 185, 240, 0.40);
+
+    --card-border: 1px solid #e5e7eb;
+    /* Borde de tarjeta claro */
+}
+
+/* ========================================= */
+/*  HEADER DEL SCAN (Navegación Fija)      */
+/* ========================================= */
+.scan-header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: var(--header-bg);
+    /* Mantenemos Header Oscuro en ambos modos */
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    backdrop-filter: saturate(140%) blur(6px);
+    color: var(--header-fg);
+}
+
+.scan-header__inner {
+    margin: 0 auto;
+    max-width: 1200px;
+    padding: 12px 16px;
+    display: grid;
+    grid-template-columns: 1fr minmax(280px, 720px) 1fr;
+    align-items: center;
+    gap: 16px;
+}
+
+.scan-logo {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    border-radius: 0 !important;
+}
+
+.scan-logo img {
+    height: 55px;
+    width: auto;
+    vertical-align: middle;
+}
+
+/* Buscador centrado */
+.scan-search {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 8px;
+    justify-self: center;
+    width: 100%;
+}
+
+.scan-search input[type="search"] {
+    background: #121722;
+    color: #e8ecf3;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 999px;
+    padding: 12px 16px;
+    outline: none;
+    transition: var(--ease);
+}
+
+.scan-search input::placeholder {
+    color: #8791a6;
+}
+
+/* Focus Rosa */
+.scan-search input:focus {
+    border-color: var(--color-rosa);
+    box-shadow: 0 0 0 3px rgba(240, 120, 175, 0.15);
+}
+
+/* Adaptación del Buscador en Modo Día (para que no se pierda en el Header Oscuro) */
+body.light-mode .scan-search input[type="search"] {
+    border-color: rgba(240, 120, 175, 0.3);
+}
+
+/* Botón Buscar */
+.scan-search button {
+    background: transparent;
+    color: var(--header-fg);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 999px;
+    padding: 10px 18px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--ease);
+}
+
+.scan-search button:hover {
+    background: var(--color-rosa);
+    border-color: var(--color-rosa);
+    color: #fff;
+    box-shadow: var(--card-glow-base);
+}
+
+/* Botón Buscar en Modo Día */
+body.light-mode .scan-search button {
+    color: #fff;
+    border-color: #d1d5db;
+}
+
+body.light-mode .scan-search button:hover {
+    color: #fff;
+}
+
+/* ========================================= */
+/*  REDES SOCIALES (Botón "Síguenos")     */
+/* ========================================= */
+button.scan-cta {
+    background: var(--color-rosa);
+    /* Rosa Base */
+    border: 1px solid rgba(240, 120, 175, 0.5);
+    color: #fff;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    padding: 10px 20px;
+    border-radius: 6px;
+    transition: var(--ease);
+    display: inline-block;
+    margin: 0 10px;
+    box-shadow: var(--card-glow-base);
+    /* Glow Rosa */
+}
+
+/* Hover Celeste para el botón */
+button.scan-cta:hover {
+    background: var(--color-celeste);
+    border-color: var(--color-celeste);
+    transform: translateY(-1px);
+    box-shadow: var(--card-glow-hover);
+    /* Glow Celeste fuerte */
+}
+
+.social-dropdown-wrapper {
+    position: relative;
+    display: inline-block;
+}
+
+.social-dropdown-panel {
+    display: none;
+    position: absolute;
+    top: calc(100% + 15px);
+    right: 0;
+    background: #161b22;
+    border: 1px solid #30363d;
+    border-radius: 8px;
+    width: 260px;
+    padding: 15px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+}
+
+.social-dropdown-panel.show {
+    display: block;
+    animation: fadeIn 0.2s ease;
+}
+
+.social-dropdown-panel h4 {
+    margin: 0 0 12px 0;
+    color: #fff;
+    text-align: center;
+    border-bottom: 1px solid #30363d;
+    padding-bottom: 8px;
+    font-size: 14px;
+}
+
+.social-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.social-item {
+    display: flex;
+    justify-content: center;
+    /* Centra el icono perfectamente al medio */
+    align-items: center;
+    padding: 15px 10px;
+    /* Un poquito más de espacio para que respire */
+    background: #0d1117;
+    border-radius: 6px;
+    text-decoration: none;
+    transition: 0.2s;
+    border: 1px solid transparent;
+    font-size: 0;
+    color: transparent;
+}
+
+.social-item:hover {
+    background: #1f242c;
+    border-color: var(--color-celeste);
+}
+
+.social-item img {
+    width: 55px;
+    height: 55px;
+    margin-bottom: 0;
+    object-fit: contain;
+    transition: transform 0.2s ease;
+}
+
+.social-item:hover img {
+    transform: scale(1.15);
+}
+
+/* Estilo para el espacio de relleno */
+.social-item.social-dummy {
+    cursor: default;
+    /* El ratón no cambia a mano */
+    background: #0d1117;
+    /* Mantiene el fondo oscuro */
+    border-color: transparent;
+    /* Sin bordes brillantes */
+}
+
+/* Evitamos que el GIF/Imagen haga zoom al pasar el mouse */
+.social-item.social-dummy:hover img {
+    transform: none;
+}
+
+/* Evitamos que el fondo cambie de color en el dummy */
+.social-item.social-dummy:hover {
+    background: #0d1117;
+    border-color: transparent;
+}
+
+/* Ajuste opcional para el GIF que se vea más sutil */
+.social-item.social-dummy img {
+    opacity: 0.8;
+    width: 65px;
+    height: 65px;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 680px) {
+    .scan-header__inner {
+        grid-template-columns: 1fr auto;
+        grid-template-areas: "logo cta" "search search";
+        row-gap: 10px;
+    }
+
+    .scan-logo {
+        grid-area: logo;
+    }
+
+    .scan-cta {
+        grid-area: cta;
+    }
+
+    .scan-search {
+        grid-area: search;
+    }
+}
+
+/* ========================================= */
+/*  COMPONENTES PRINCIPALES (Manga Grids) */
+/* ========================================= */
+.ui-theme .section-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 24px 0 16px;
+}
+
+.ui-theme .section-title .bar {
+    width: 6px;
+    height: 26px;
+    background: var(--color-rosa);
+    border-radius: 6px;
+}
+
+.ui-theme .section-title h2 {
+    margin: 0;
+    font-size: 32px;
+    letter-spacing: .2px;
+    color: var(--main-text);
+}
+
+/* Grid de Mangas */
+.ui-theme .grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+    margin-bottom: 30px;
+}
+
+@media (max-width: 780px) {
+    .ui-theme .grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+    }
+}
+
+@media (max-width: 520px) {
+    .ui-theme .grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+}
+
+/* === TARJETA MANGA (El efecto Glow Rosa/Celeste) === */
+.ui-theme .card {
+    background: var(--main-surface);
+    border: var(--card-border);
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    color: inherit;
+    transition: var(--ease);
+
+    box-shadow: var(--card-glow-base);
+}
+
+/* !!! EFECTO CELESTE HOVER strong !!! */
+.ui-theme .card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(0, 185, 240, 0.4);
+    box-shadow: var(--card-glow-hover);
+    /* Sombra Celeste fuerte */
+}
+
+.ui-theme .card-cover {
+    aspect-ratio: 3/4;
+    background: #0d1320;
+    overflow: hidden;
+}
+
+.ui-theme .card-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform .3s ease;
+}
+
+.ui-theme .card:hover .card-cover img {
+    transform: scale(1.04);
+}
+
+.ui-theme .card-body {
+    padding: 12px;
+}
+
+.ui-theme .card-title {
+    font-size: 19px;
+    font-weight: 800;
+    margin: 0 0 6px;
+    color: var(--main-text);
+}
+
+.ui-theme .meta {
+    color: var(--main-muted);
+    font-size: 13px;
+}
+
+/* Etiquetas de Género (Chips) */
+.ui-theme .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0 0 8px;
+}
+
+.ui-theme .chip {
+    font-size: 12px;
+    padding: 4px 8px;
+    border-radius: 6px;
+    background: var(--main-chip);
+    color: #fff;
+    border: 1px solid rgba(240, 120, 175, 0.3);
+}
+
+/* Estilo del chip para Modo Día (letra rosa y negrita) */
+body.light-mode .chip {
+    color: var(--color-rosa);
+    font-weight: 600;
+}
+
+@media (max-width: 768px) {
+    .chips {
+        gap: 4px !important;
+    }
+
+    .chip {
+        font-size: 10px !important;
+        padding: 2px 6px !important;
+    }
+}
+
+/* ========================================= */
+/*  MARQUEE DE TWITTER (El motor JS)       */
+/* ========================================= */
+.viewport {
+    min-height: 50vh;
+    overflow-x: hidden !important;
+    overflow-y: hidden !important;
+    padding: 12px 0 18px;
+}
+
+.scroller {
+    display: flex;
+    gap: var(--gap);
+    align-items: flex-start;
+    width: max-content;
+}
+
+.tape {
+    display: flex;
+    gap: var(--gap);
+    align-items: flex-start;
+    flex: 0 0 auto;
+}
+
+/* Clase renombrada .twitter-wrap para que NO tome la sombra de los mangas */
+.card.twitter-wrap {
+    background: var(--main-card);
+    border: var(--card-border);
+    border-radius: 12px;
+    padding: 10px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+}
+
+/* Borde rosa sutil al hover del tweet wrap */
+.card.twitter-wrap:hover {
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+    border-color: rgba(240, 120, 175, 0.3);
+}
+
+.mount {
+    width: var(--tweet-w);
+    margin: 0 auto;
+}
+
+.err {
+    color: #ffb4b4;
+    font: 13px/1.35 ui-monospace, monospace;
+}
+
+@media (max-width:600px) {
+    :root {
+        --tweet-w: 320px;
+        --gap: 16px;
+    }
+}
+
+/* ========================================= */
+/*  LAYOUT CASCADA (Home & Barra Lateral)  */
+/* ========================================= */
+.home-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+}
+
+.main-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.sidebar {
+    width: 100%;
+}
+
+@media (min-width: 1024px) {
+    .home-layout {
+        flex-direction: row;
+        align-items: flex-start;
+        gap: 30px;
+    }
+
+    .sidebar {
+        width: 320px;
+        flex-shrink: 0;
+        position: sticky;
+        top: 90px;
+    }
+
+    .sidebar .viewport {
+        height: calc(100vh - 160px);
+        min-height: auto;
+        overflow-y: hidden !important;
+        overflow-x: hidden !important;
+    }
+
+    .sidebar .scroller,
+    .sidebar .tape {
+        flex-direction: column !important;
+    }
+
+    /* Grids de Mangas en PC (con barra lateral activa) */
+    .ui-theme .grid {
+        grid-template-columns: repeat(3, 1fr) !important;
+        gap: 16px;
+    }
+
+    /* Ajuste preciso para Iframe de X rendered */
+    .sidebar .twitter-tweet.twitter-tweet-rendered {
+        margin: 0 !important;
+        display: block !important;
+        position: static !important;
+        max-width: 100% !important;
+        width: 320px !important;
+    }
+
+    .sidebar .twitter-tweet iframe {
+        max-width: 100% !important;
+        width: 100% !important;
+    }
+}
+
+@media (min-width: 1400px) {
+    .ui-theme .grid {
+        grid-template-columns: repeat(4, 1fr) !important;
+        gap: 20px;
+    }
+}
+
+/* ========================================= */
+/*  BOTÓN FLOTANTE Y ADAPTACIONES           */
+/* ========================================= */
+
+/* El Botón Flotante (FAB) */
+.theme-toggle-btn {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+
+    /* Usamos los colores Rosa base */
+    background: var(--main-surface);
+    border: 1px solid var(--color-rosa);
+    box-shadow: 0 4px 14px rgba(240, 120, 175, 0.25);
+
+    cursor: pointer;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--ease);
+    outline: none;
+}
+
+/* Hover celeste */
+.theme-toggle-btn:hover {
+    transform: translateY(-4px) scale(1.05);
+    background: var(--main-bg);
+    border-color: var(--color-celeste);
+    box-shadow: 0 8px 20px rgba(0, 185, 240, 0.40);
+}
+
+.theme-toggle-btn img {
+    width: 26px;
+    height: 26px;
+    filter: invert(1);
+    /* Si el icono es negro, esto lo vuelve blanco para modo noche */
+    transition: var(--ease);
+}
+
+/* Invertir el foco para que se vea negro en modo día */
+body.light-mode .theme-toggle-btn img {
+    filter: invert(0);
+}
+
+@media (max-width: 768px) {
+    .theme-toggle-btn {
+        bottom: 16px;
+        right: 16px;
+        width: 45px;
+        height: 45px;
+    }
+
+    .theme-toggle-btn img {
+        width: 22px;
+        height: 22px;
+    }
+}
+
+/* Resto del CSS (FICHA MANGA MANUEL ETC) consolidado para usar variables dinámicas */
+.ui-theme .ui-block {
+    margin: 1.5rem 0;
+}
+
+.ui-theme .manga-hero {
+    display: grid;
+    grid-template-columns: minmax(220px, 320px) 1fr;
+    gap: 2rem;
+    align-items: start;
+}
+
+.ui-theme .manga-cover img {
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+    display: block;
+}
+
+.ui-theme .btn-back {
+    display: inline-block;
+    margin-top: 1rem;
+    padding: .55rem .9rem;
+    border-radius: 999px;
+    text-decoration: none;
+    border: 1px solid rgba(240, 120, 175, 0.35);
+    background: transparent;
+    color: var(--color-rosa);
+    font-size: 0.9em;
+    font-weight: 600;
+    transition: var(--ease);
+}
+
+.ui-theme .btn-back:hover {
+    background-color: var(--color-rosa);
+    border-color: var(--color-rosa);
+    color: #fff;
+    box-shadow: var(--card-glow-base);
+}
+
+.ui-theme .manga-title {
+    margin: 0 0 .5rem;
+    line-height: 1.2;
+    color: var(--main-text);
+}
+
+.ui-theme .manga-meta {
+    max-width: 70ch;
+}
+
+.ui-theme .manga-meta-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 1rem;
+}
+
+.ui-theme .manga-meta-list li {
+    margin: .25rem 0;
+    opacity: .9;
+}
+
+.ui-theme .manga-sinopsis {
+    text-align: justify;
+    color: var(--main-text);
+}
+
+.ui-theme .manga-dl li a {
+    color: var(--color-rosa);
+}
+
+/* --- Estilos de la Lista de Capítulos Restaurados --- */
+#chaptersList,
+#extrasList,
+#downloadsList {
+    list-style: none;
+    padding-left: 0;
+    margin-top: 16px;
+    border-top: 1px solid var(--main-line);
+}
+
+#chaptersList li,
+#extrasList li {
+    margin-bottom: 0;
+    padding-left: 0;
+}
+
+#chaptersList li a,
+#extrasList li a,
+#downloadsList li a {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--main-text);
+    text-decoration: none;
+    padding: 14px 10px;
+    border-bottom: 1px solid var(--main-line);
+    transition: var(--ease);
+}
+
+#chaptersList li a:hover,
+#extrasList li a:hover,
+#downloadsList li a:hover {
+    background-color: rgba(240, 120, 175, 0.08);
+    color: var(--color-celeste);
+}
+
+.cap-title {
+    font-weight: 600;
+}
+
+.cap-number {
+    font-size: 0.9em;
+    color: var(--main-muted);
+    white-space: nowrap;
+    padding-left: 16px;
+}
+
+/* Botón de Invertir Orden */
+.list-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.list-header h2 {
+    margin: 0;
+}
+
+.cap-number {
+    color: var(--main-muted);
+}
+
+.sort-button {
+    border-color: rgba(240, 120, 175, 0.5);
+    background: transparent;
+    color: var(--color-rosa);
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.sort-button:hover {
+    background-color: var(--color-rosa);
+    color: #fff;
+    box-shadow: var(--card-glow-base);
+}
+
+/* ========================================= */
+/* UNIFICACIÓN DE BOTONES PRINCIPALES        */
+/* (Síguenos, Volver al inicio, Orden)       */
+/* ========================================= */
+
+button.scan-cta,
+.ui-theme .btn-back,
+.sort-button {
+    background: var(--color-rosa) !important;
+    color: #ffffff !important;
+    border: 1px solid var(--color-rosa) !important;
+    border-radius: 999px !important;
+    /* Le da la forma redondeada de píldora */
+    padding: 8px 20px !important;
+    font-weight: 700 !important;
+    box-shadow: var(--card-glow-base) !important;
+    transition: var(--ease) !important;
+    text-decoration: none !important;
+}
+
+/* El Hover: Pasan de Rosa a Celeste */
+button.scan-cta:hover,
+.ui-theme .btn-back:hover,
+.sort-button:hover {
+    background: var(--color-celeste) !important;
+    border-color: var(--color-celeste) !important;
+    color: #ffffff !important;
+    box-shadow: var(--card-glow-hover) !important;
+    transform: translateY(-2px) !important;
+    /* Efecto de flotar un poquito */
+}
+
+/* ========================================= */
+/* REPARACIÓN DE LA VISTA MÓVIL (Ficha)     */
+/* (Orden: Título -> Portada -> Datos)      */
+/* ========================================= */
+
+@media (max-width: 850px) {
+    .ui-theme .manga-hero {
+        display: flex !important;
+        flex-direction: column;
+        gap: 0 !important;
+    }
+
+    .ui-theme .manga-meta {
+        display: contents;
+    }
+
+    /* 1. Título hasta arriba */
+    .ui-theme .manga-title {
+        order: -2;
+        text-align: center;
+        margin-top: 0;
+        margin-bottom: 20px;
+        font-size: 26px !important;
+    }
+
+    /* 2. Portada en medio */
+    .ui-theme .manga-cover {
+        order: -1;
+        width: 100%;
+        max-width: 280px;
+        margin: 0 auto 24px auto;
+        /* Reducimos el espacio de abajo */
+        display: flex;
+        flex-direction: column;
+    }
+
+    /* Botón pegado a la imagen */
+    .ui-theme .btn-back {
+        width: 100%;
+        text-align: center;
+        box-sizing: border-box;
+        margin-top: 14px !important;
+    }
+
+    /* 3. Datos, Sinopsis y Títulos compactos */
+    .ui-theme .manga-meta-list {
+        margin-bottom: 16px !important;
+    }
+
+    .ui-theme .manga-meta h3 {
+        margin-top: 16px !important;
+        margin-bottom: 8px !important;
+        font-size: 1.25rem;
+    }
+
+    .ui-theme .manga-sinopsis {
+        margin-top: 0 !important;
+        margin-bottom: 16px !important;
+    }
+}
+
+/* ========================================= */
+/* CONTENEDOR DE BOTONES DEL HEADER          */
+/* ========================================= */
+.header-actions {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    gap: 12px !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+}
+
+/* Quitamos márgenes viejos para que queden alineados perfectos */
+.header-actions .social-dropdown-wrapper {
+    margin: 0 !important;
+}
+
+.header-actions .scan-cta {
+    margin: 0 !important;
+}
+
+/* Ajuste para celulares para que no choquen con el logo */
+@media (max-width: 680px) {
+    .scan-header__inner {
+        grid-template-areas: "logo actions" "search search" !important;
+    }
+
+    .header-actions {
+        grid-area: actions;
+        gap: 6px !important;
+    }
+
+    .header-actions .scan-cta {
+        padding: 6px 10px !important;
+        font-size: 11px !important;
+        /* Más chicos en celular */
+    }
+}
+
+/* Contenedor del Marquee TOP 5*/
+.marquee-wrapper {
+    margin-bottom: 30px;
+    overflow: hidden; 
+    width: 100%;
+}
+
+.marquee-container {
+    width: 100%;
+    display: flex;
+}
+
+.marquee-track {
+    display: flex;
+    gap: 16px; 
+    width: max-content;
+  /* Animación de 25 segundos */
+    animation: scrollMarquee 25s linear infinite;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused; /* Pausa al poner el mouse encima */
+}
+
+/* Fichas individuales del Top 5 */
+.manga-card-marquee {
+    display: flex;
+    flex-direction: column;
+    width: 160px; /* Tamaño adaptado para encajar bien en móvil y escritorio */
+    background: rgba(30, 30, 30, 0.75);
+    border-radius: 8px;
+    overflow: hidden;
+    text-decoration: none;
+    color: #fff;
+    border: 1px solid #333;
+    transition: transform 0.2s, border-color 0.2s;
+    flex-shrink: 0;
+    position: relative;
+}
+
+.manga-card-marquee:hover {
+    transform: translateY(-4px);
+    border-color: #f59e0b;
+}
+
+.manga-card-marquee img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    display: block;
+}
+
+.manga-card-marquee .card-info {
+    padding: 8px;
+    text-align: center;
+    background: #111;
+}
+
+.manga-card-marquee .rank {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    background: #f59e0b; /* Color naranja acorde a tu section-title */
+    color: #fff;
+    font-weight: bold;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 13px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.5);
+}
+
+.manga-card-marquee p {
+    margin: 4px 0;
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis; 
+}
+
+.manga-card-marquee small {
+    color: #aaa;
+    font-size: 12px;
+}
+
+/* Animación Infinita */
+@keyframes scrollMarquee {
+    0% { transform: translateX(0); }
+    100% { 
+        /* Se traslada la mitad exacta de la pista, más la mitad del gap (16px / 2 = 8px) */
+        transform: translateX(calc(-50% - 8px)); 
+    }
+}   
