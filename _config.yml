@@ -1,8 +1,8 @@
 # --- Identidad del sitio ---
 title: "EnchiladaWEB"
 description: "Pagina de EnchiladaNoSekai"
-url: "https://enchiladanossekai.web.app/"
-baseurl: ""
+url: "https://zorwxd.github.io/"
+baseurl: "enchiladascan/"
 
 # --- Build / Markdown ---
 markdown: kramdown
